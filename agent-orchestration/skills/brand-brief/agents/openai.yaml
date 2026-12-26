@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Brand Brief"
+  short_description: "Brief designers from a product design profile"
+  default_prompt: "Use $brand-brief to write a brand.brief.v1 brief for a ByteDesk product from its design profile."

@@ -4,7 +4,7 @@
   "description": "Two designers on different provider chains draw competing logo concepts from one brief; a judge on a third chain scores them against the product design profile; the conductor runs revision rounds and stops at a human gate before anything is promoted. Every role has an ordered fallback chain so a usage limit on one provider never stalls the run. For ByteDesk brand work prefer the design-studio template, which drives the design-system repo’s own design-system-studio roles; this one is the generic pipeline for repos without a studio.",
   "inputs": {
     "product": {
-      "description": "Product slug matching profiles/<product>/ in the design-system repo (e.g. vault, gateway, capture)",
+      "description": "App slug matching apps/<product>/ in the design-system repo (e.g. vault, gateway, capture)",
       "required": true
     },
     "design_system": {
@@ -48,7 +48,7 @@
         "orchestration-conduct",
         "brand-brief"
       ],
-      "instructions": "Product under design: {{inputs.product}}. The brief you send comes from the brand-brief skill and must quote the product profile's palette roles and bans verbatim. Both designers receive the identical brief file. After the judge accepts, stop at the human gate and present the winner with the scorecard; do not promote anything into assets/ or catalog.json yourself.",
+      "instructions": "Product under design: {{inputs.product}}. The brief you send comes from the brand-brief skill and must quote the product profile's accent and bans verbatim. Both designers receive the identical brief file. After the judge accepts, stop at the human gate and present the winner with the scorecard; do not file anything into the design-system repo's canonical folders or catalog.json yourself.",
       "candidates": "{{inputs.conductor}}"
     },
     {
@@ -134,6 +134,6 @@
   ],
   "artifacts": {
     "dir": "artifacts",
-    "promote_to": "Use the design-system-assets skill to import the approved files into assets/products/{{inputs.product}}/ with catalog provenance; keep every round under artifacts/ as decision evidence."
+    "promote_to": "A person files the approved mark for {{inputs.product}} by following docs/design-workflow.md in the design-system checkout, which records the owner decision, hashes and provenance. Keep every round under artifacts/ as decision evidence."
   }
 }

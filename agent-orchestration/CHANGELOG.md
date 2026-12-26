@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-26
+
+### Added
+
+- **`brand-brief`, `brand-explore`, `brand-concept` and `brand-judge` ship with this plugin.** The
+  `brand-identity-tournament` and `logo-design` workflows name them, but the design-system plugin
+  dropped its copies, so every launch ran with those skills missing. The ported text follows the
+  current design-system layout (`foundation/`, `apps/<slug>/`) and states the settled parent
+  identity: the ByteDeskAI Signature, Pilot's head as the small mark, and the woven B retired.
+  Regression test: `tests/unit/topology-brand-workflow-skills.test.mjs`.
+
+### Changed
+
+- Both workflows point to the design-system repository's current paths and filing workflow instead of
+  `profiles/`, `assets/brand/` and the removed `design-system-assets` skill.
+- `logo-design` says which plugin provides each external `image_skill` option and that launch needs
+  `--skills-dir` to find it. Its `master` scope now runs only when the owner has asked to replace the
+  approved parent identity.
+
 ## [0.18.1] — 2026-11-10
 
 ### Fixed

@@ -21,7 +21,7 @@ repository, not the prompts.
 | Provider adapters | `providers/*.json` plus user (`~/.config/agent-orchestration/providers/`) and `--providers-dir` overrides — never the consumer repository (TM-467) | How to launch one CLI: command, model flag, system-prompt flag, auto-approve flag, idle-prompt regex, failure patterns, submit keys. Unknown `cli` ids fall back to `generic` with the id as the command, so any installed CLI works. |
 | Agents | `.bytedesk/agent-orchestration/agents/<id>/` in the consumer, plus the same user/plugin overrides | A durable per-repo roster. Each agent has a stable minted id, a generated name and title, a role, a provider chain, skills, MCP servers and an optional file-backed system prompt. A spec may reference one instead of restating it. |
 | Role packs | `roles/*.md` plus overrides | The abstract, domain-free part of an agent's instructions: what an orchestrator, worker, designer, judge, reviewer, researcher, or implementer owes the run. |
-| Skills | resolved by name from the consumer repo, the user's home, and this plugin | Domain knowledge an agent must read before working (for example `brand-brief`, `brand-concept`, `brand-judge` from the design-system plugin). Nothing is copied; agents are told which SKILL.md files to read. |
+| Skills | resolved by name from the consumer repo, the user's home, and this plugin | Domain knowledge an agent must read before working (for example `brand-brief`, `brand-concept`, `brand-judge`, which ship in this plugin). Nothing is copied; agents are told which SKILL.md files to read. |
 | CLI | `bin/ao-topology` → `topology/cli.mjs` | Launch, send, wait, reply, capture, nudge, status, journal, stop, doctor, workflows, providers, compose, validate, runs. Dependency-free ESM; no bundle step. |
 | Skills for hosts | `skills/orchestration-*`, `skills/setup-agent-orchestration` | Thin clients of the CLI for whichever host (Claude, Codex, Grok, Kimi) the human is talking to. |
 
@@ -562,7 +562,10 @@ through registering an extra CLI as an adapter.
 - **New CLI**: add `providers/<id>.json` (copy `generic.json`, fill flags and an idle-prompt regex).
 - **New role**: add `roles/<name>.md`; reference it as `role` in a spec.
 - **New team shape**: write a spec (or ask `orchestration-compose`) and save it as a workflow.
-- **Domain knowledge**: ship skills in the domain's own plugin and reference them by name.
+- **Domain knowledge**: ship skills in the domain's own plugin and reference them by name. Launch does
+  not search other plugins, so pass that plugin's folder with `--skills-dir`. A workflow that ships
+  here needs its skills here too: the four `brand-*` skills are here for `logo-design` and
+  `brand-identity-tournament`.
 
 ## Relationship to the broker roadmap
 
