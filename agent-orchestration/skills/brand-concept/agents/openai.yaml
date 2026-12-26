@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw Brand Concepts"
+  short_description: "Produce SVG logo concepts from a brief"
+  default_prompt: "Use $brand-concept to produce logo concepts from the brief I give you, in the brand.concepts.v1 contract."

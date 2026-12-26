@@ -1,0 +1,4 @@
+interface:
+  display_name: "Judge Brand Concepts"
+  short_description: "Score logo concepts with a fixed rubric"
+  default_prompt: "Use $brand-judge to score these concepts against the brief and return one verdict."

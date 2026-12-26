@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explore Brand Directions"
+  short_description: "Image-model mood exploration before vectoring"
+  default_prompt: "Use $brand-explore to generate visual directions for this brief and a contact sheet to choose from."

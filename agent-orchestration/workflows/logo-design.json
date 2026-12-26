@@ -13,16 +13,16 @@
         },
         {
           "value": "family",
-          "description": "A coherent set of marks for every cataloged product profile"
+          "description": "A coherent set of marks for every registered app in apps/REGISTRY.md"
         },
         {
           "value": "master",
-          "description": "The organization-wide ByteDesk mark that assets/brand/ is reserved for"
+          "description": "The ByteDesk parent identity. It is settled (the ByteDeskAI Signature, with Pilot's head as the small mark), so choose this only when the owner has asked to replace it"
         }
       ]
     },
     "product": {
-      "description": "Product slug matching profiles/<product>/ (ignored unless scope=product)",
+      "description": "App slug matching apps/<product>/ in the design-system repo (ignored unless scope=product)",
       "default": "bytedesk-ai"
     },
     "deliverables": {
@@ -62,11 +62,11 @@
       "options": [
         {
           "value": "deepinfra",
-          "description": "DeepInfra FLUX/SDXL via the deepinfra skill"
+          "description": "DeepInfra FLUX/SDXL via the deepinfra skill, from the separate deepinfra plugin; pass its skills folder with --skills-dir"
         },
         {
           "value": "gpt-image-2",
-          "description": "GPT Image 2 via the reviewed gpt-image-2 skill"
+          "description": "GPT Image 2 via the reviewed gpt-image-2 skill, from the design-skills plugin; pass its skills folder with --skills-dir"
         },
         {
           "value": "none",
@@ -111,7 +111,7 @@
         "orchestration-conduct",
         "brand-brief"
       ],
-      "instructions": "Scope: {{inputs.scope}} (product: {{inputs.product}}). Deliverables requested: {{inputs.deliverables}}. Write the brief with brand-brief; for scope=family the brief covers every profile in profiles/ and asks for one construction system, for scope=master it covers DESIGN.md §3 and the family accent table instead of one profile. Stage `explore` runs only when image_skill is not `none` ({{inputs.image_skill}}); after it, stop at the `pick-direction` gate and show the operator the contact sheet the designer produced, then pass the chosen direction id into the concepts brief. After the judge accepts, stop at the final gate; only then send the `deliverables` stage, listing exactly the deliverables requested and nothing more. Never promote into assets/ or catalog.json yourself.",
+      "instructions": "Scope: {{inputs.scope}} (product: {{inputs.product}}). Deliverables requested: {{inputs.deliverables}}. Write the brief with brand-brief; for scope=family the brief covers every registered app in apps/REGISTRY.md and asks for one construction system; for scope=master it covers the parent identity in foundation/DESIGN.md §3 and §4, and you stop first unless the operator confirms that the owner wants to replace the approved ByteDeskAI Signature. Stage `explore` runs only when image_skill is not `none` ({{inputs.image_skill}}); after it, stop at the `pick-direction` gate and show the operator the contact sheet the designer produced, then pass the chosen direction id into the concepts brief. After the judge accepts, stop at the final gate; only then send the `deliverables` stage, listing exactly the deliverables requested and nothing more. Never file anything into the design-system repo's canonical folders or catalog.json yourself.",
       "candidates": "{{inputs.conductor}}"
     },
     {
@@ -213,11 +213,11 @@
     {
       "after": "judge",
       "human": true,
-      "description": "Approve the accepted concept before deliverables are produced and before any promotion into assets/."
+      "description": "Approve the accepted concept before deliverables are produced and before anything is filed in the design-system repo."
     }
   ],
   "artifacts": {
     "dir": "artifacts",
-    "promote_to": "Use the design-system-assets skill to import artifacts/designer/final/ into assets/products/<product>/ (or assets/brand/ for scope=master) with catalog provenance; keep directions/, every concept round, and the scorecards under artifacts/ as the decision trail DESIGN.md §7 requires."
+    "promote_to": "A person files artifacts/designer/final/ by following docs/design-workflow.md in the design-system checkout, which records the owner decision, hashes and provenance. Keep directions/, every concept round, and the scorecards under artifacts/ as the decision trail foundation/DESIGN.md §8 requires."
   }
 }

@@ -373,7 +373,7 @@ tmux attach -t brand-vault-<run_id>
   generic adapter, so any installed CLI can be an agent.
 - **Role packs** — `roles/*.md`: domain-free contracts for orchestrator, worker, designer, judge,
   reviewer, researcher, implementer. Domain skills (e.g. `brand-brief`, `brand-concept`,
-  `brand-judge` from the design-system plugin) are referenced by name and read by the agent.
+  `brand-explore`, `brand-judge`, which ship here) are referenced by name and read by the agent.
 - **Prompt changes on a live agent** — `ao-topology agent restart <agent> --mode handoff|resume
   --json` applies a changed prompt to one running agent at a safe turn boundary (never mid-turn,
   never over typed input): `handoff` replaces the session and passes the predecessor's handoff,
